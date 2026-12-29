@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {calculateProfit} from '../src/profit.js';
+import {searchProducts} from '../src/catalog.js';
+import {app} from '../src/index.js';
+test('calcula comisión y rentabilidad',()=>assert.deepEqual(calculateProfit({price:100,cost:40,shipping:10,commissionPercent:15}),{commission:15,profit:35,margin:35,totalCost:65}));
+test('rechaza datos negativos o comisión inválida',()=>{assert.throws(()=>calculateProfit({price:100,cost:-1,shipping:0,commissionPercent:15}));assert.throws(()=>calculateProfit({price:100,cost:1,shipping:0,commissionPercent:101}));});
+test('precio cero no divide por cero',()=>assert.equal(calculateProfit({price:0,cost:10,shipping:0,commissionPercent:0}).margin,0));
+test('busca por texto y categoría',()=>{assert.equal(searchProducts('TECLADO','Tecnología').length,1);assert.equal(searchProducts('teclado','Hogar').length,0);});
+test('API devuelve catálogo demo y rechaza entrada inválida',async()=>{const server=app.listen(0);await new Promise(r=>server.once('listening',r));try{const base='http://127.0.0.1:'+server.address().port;const res=await fetch(base+'/api/products?q=teclado');assert.equal(res.status,200);assert.equal((await res.json()).products.length,1);const bad=await fetch(base+'/api/profit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({price:-1})});assert.equal(bad.status,400);}finally{await new Promise(r=>server.close(r));}});

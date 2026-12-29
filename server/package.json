@@ -1,0 +1,30 @@
+{
+  "name": "server",
+  "version": "0.6.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch -r dotenv/config src/index.js",
+    "start": "node -r dotenv/config src/index.js",
+    "test": "node --test --test-concurrency=1",
+    "db:generate": "prisma generate --config prisma.config.ts",
+    "db:deploy": "prisma migrate deploy --config prisma.config.ts",
+    "db:seed": "node -r dotenv/config prisma/seed.js",
+    "db:studio": "prisma studio --config prisma.config.ts",
+    "cloud:init": "node -r dotenv/config prisma/cloud-init.js",
+    "cloud:validate": "node -r dotenv/config prisma/cloud-validate.js"
+  },
+  "dependencies": {
+    "@prisma/adapter-pg": "7.10.1",
+    "@prisma/client": "7.10.1",
+    "dotenv": "^16.6.1",
+    "express": "^5.1.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "9.0.0",
+    "jsonwebtoken": "^9.0.3",
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "prisma": "7.10.1"
+  }
+}

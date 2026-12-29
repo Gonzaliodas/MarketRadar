@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+*.log
+.env.*
+!.env.example
+# Certificados TLS de desarrollo y herramienta descargada por el usuario.
+server/certs/
+tools/mkcert.exe
+*.pem
+*.key
+*.pfx
